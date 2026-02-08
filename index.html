@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Evolution of Our Knowledge of Space</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      background: linear-gradient(to bottom, #0b1d3a, #071226);
+      color: white;
+      overflow-x: hidden;
+    }
+
+    h1 {
+      text-align: center;
+      color: gold;
+      margin-top: 40px;
+    }
+
+    .timeline {
+      max-width: 900px;
+      margin: 40px auto;
+      padding: 20px;
+    }
+
+    .year {
+      background-color: #0f2b55;
+      border: 1px solid gold;
+      border-radius: 12px;
+      padding: 15px;
+      margin-bottom: 10px;
+      cursor: pointer;
+      transition: background 0.3s;
+      font-weight: bold;
+      color: #ffd700;
+    }
+
+    .year:hover {
+      background-color: #163d73;
+    }
+
+    .content {
+      display: none;
+      background-color: #12325f;
+      border: 1px solid gold;
+      border-radius: 10px;
+      padding: 15px;
+      margin-bottom: 15px;
+      line-height: 1.6;
+      color: white;
+    }
+
+    .stars {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -1;
+    }
+
+    .star {
+      position: absolute;
+      background: white;
+      border-radius: 50%;
+      opacity: 0.8;
+    }
+  </style>
+</head>
+<body>
+  <div class="stars" id="stars"></div>
+
+  <h1>The Evolution of Our Knowledge of Space</h1>
+
+  <div class="timeline">
+
+    <div class="year" onclick="toggleContent('rome')">100 BCE – Ancient Rome</div>
+    <div class="content" id="rome">
+      Roman scholars inherited Greek astronomical ideas and focused on mapping the heavens for calendars, navigation, and agriculture. Later thinkers like Ptolemy formalized the geocentric model, placing Earth at the center of the universe. This belief shaped scientific understanding for over 1,400 years.
+    </div>
+
+    <div class="year" onclick="toggleContent('copernicus')">1543 – Copernicus</div>
+    <div class="content" id="copernicus">
+      Nicolaus Copernicus proposed the heliocentric model, placing the Sun at the center. This revolutionary shift challenged centuries of belief and laid the foundation for modern astronomy.
+    </div>
+
+    <div class="year" onclick="toggleContent('galileo')">1609 – Galileo</div>
+    <div class="content" id="galileo">
+      Galileo used an early telescope to observe Jupiter’s moons, the phases of Venus, and craters on the Moon. These discoveries supported heliocentrism and changed our view of the heavens.
+    </div>
+
+    <div class="year" onclick="toggleContent('newton')">1687 – Newton</div>
+    <div class="content" id="newton">
+      Isaac Newton’s laws of motion and universal gravitation unified the physics of Earth and the cosmos into one framework.
+    </div>
+
+    <div class="year" onclick="toggleContent('einstein')">1915 – Einstein</div>
+    <div class="content" id="einstein">
+      Einstein’s theory of general relativity described gravity as the bending of spacetime, explaining black holes and the structure of the universe.
+    </div>
+
+    <div class="year" onclick="toggleContent('sputnik')">1957 – Sputnik</div>
+    <div class="content" id="sputnik">
+      The launch of Sputnik marked the beginning of the space age and the start of human-made objects orbiting Earth.
+    </div>
+
+    <div class="year" onclick="toggleContent('apollo')">1969 – Moon Landing</div>
+    <div class="content" id="apollo">
+      Apollo 11 successfully landed humans on the Moon, proving interplanetary travel was possible.
+    </div>
+
+    <div class="year" onclick="toggleContent('hubble')">1990 – Hubble Telescope</div>
+    <div class="content" id="hubble">
+      Hubble allowed us to observe galaxies billions of light-years away and refine estimates of the universe’s age.
+    </div>
+
+    <div class="year" onclick="toggleContent('mars')">2012 – Mars Rovers</div>
+    <div class="content" id="mars">
+      Rovers like Curiosity explored Mars’ surface, searching for signs of past life and preparing for human missions.
+    </div>
+
+    <div class="year" onclick="toggleContent('jwst')">2021 – James Webb Telescope</div>
+    <div class="content" id="jwst">
+      JWST observes the universe in infrared, revealing early galaxies and analyzing exoplanet atmospheres.
+    </div>
+
+    <div class="year" onclick="toggleContent('future')">Future – 2050 and Beyond</div>
+    <div class="content" id="future">
+      The future may include Moon bases, Mars missions, asteroid mining, AI probes, and space-based solar power, shifting humanity from observing space to living and working in it.
+    </div>
+
+  </div>
+
+  <script>
+    function toggleContent(id) {
+      const el = document.getElementById(id);
+      el.style.display = el.style.display === 'block' ? 'none' : 'block';
+    }
+
+    // Create stars
+    const starsContainer = document.getElementById('stars');
+    for (let i = 0; i < 120; i++) {
+      const star = document.createElement('div');
+      star.className = 'star';
+      star.style.width = Math.random() * 3 + 'px';
+      star.style.height = star.style.width;
+      star.style.top = Math.random() * 100 + '%';
+      star.style.left = Math.random() * 100 + '%';
+      starsContainer.appendChild(star);
+    }
+  </script>
+</body>
+</html>
